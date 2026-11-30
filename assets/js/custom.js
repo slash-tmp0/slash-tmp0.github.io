@@ -56,7 +56,7 @@
           return "Įveskite el. pašto adresą.";
         }
         if (!emailPattern.test(value)) {
-          return "Įveskite tinkamą el. pašto adresą (pvz., vardas@mail.lt).";
+          return "Įveskite tinkamą el. pašto adresą (pvz., vardas@example.lt).";
         }
         return "";
       }
@@ -70,7 +70,7 @@
           return "Įveskite telefono numerį.";
         }
         if (!isPhoneComplete()) {
-          return "Telefono numeris turi būti formatu +370 6xx xxxxx.";
+          return "Telefono numeris turi būti formatu +370 xxx xxxxx.";
         }
         return "";
       }
@@ -109,7 +109,7 @@
   }
 
   /**
-   * Format 8 local digits as +370 6xx xxxxx.
+   * Format 8 local digits as +370 xxx xxxxx.
    */
   function formatPhone(digits) {
     if (!digits) {
@@ -122,8 +122,7 @@
   }
 
   function isPhoneComplete() {
-    const digits = getPhoneDigits();
-    return digits.length === 8 && digits.charAt(0) === "6";
+    return getPhoneDigits().length === 8;
   }
 
   function isRatingValid(input) {
