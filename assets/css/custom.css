@@ -412,3 +412,553 @@ a:active {
   color: #ffffff;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
+
+/*--------------------------------------------------------------
+# LD10 - Competency progress module (competencies.html)
+--------------------------------------------------------------*/
+.competencies.section {
+  --planned-color: #ffd166;
+  --learning-color: #6fe3ff;
+  --done-color: #18d26e;
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(24, 210, 110, 0.1), transparent 38%),
+    radial-gradient(circle at 94% 96%, rgba(111, 227, 255, 0.07), transparent 42%);
+}
+
+.competency-heading {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.competency-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border: 1px solid rgba(24, 210, 110, 0.35);
+  border-radius: 999px;
+  background: rgba(24, 210, 110, 0.1);
+  color: var(--accent-color);
+  font-family: var(--heading-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.competency-heading h2 {
+  margin-bottom: 12px;
+}
+
+.competency-heading > p:last-child {
+  margin: 0;
+  color: rgba(233, 245, 238, 0.78);
+}
+
+.competency-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.competency-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid rgba(24, 210, 110, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(24, 210, 110, 0.22), transparent 56%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+}
+
+.summary-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summary-avatar {
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 210, 110, 0.5);
+  background: rgba(24, 210, 110, 0.16);
+  color: var(--accent-color);
+  font-size: 1.25rem;
+}
+
+.summary-caption {
+  display: block;
+  color: rgba(233, 245, 238, 0.6);
+  font-family: var(--heading-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.summary-profile strong {
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.xp-display {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.xp-display span {
+  display: block;
+  color: rgba(233, 245, 238, 0.6);
+  font-family: var(--heading-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.xp-display strong {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.xp-display small {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-tile {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.summary-tile span {
+  display: block;
+  color: rgba(233, 245, 238, 0.55);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary-tile strong {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  color: var(--accent-color);
+  line-height: 1.4;
+}
+
+.summary-tile:last-child strong {
+  font-size: 0.8rem;
+}
+
+.xp-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--heading-font);
+  font-size: 0.68rem;
+}
+
+.xp-progress-label span {
+  color: rgba(233, 245, 238, 0.6);
+}
+
+.xp-progress-label strong {
+  color: var(--accent-color);
+}
+
+.xp-progress-track {
+  height: 10px;
+  margin: 8px 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.xp-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f8f4c, #18d26e 60%, #6fe3ff);
+  box-shadow: 0 0 14px rgba(24, 210, 110, 0.55);
+}
+
+.xp-progress-note {
+  margin: 0;
+  color: rgba(233, 245, 238, 0.55);
+  font-size: 0.7rem;
+}
+
+.summary-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.summary-stats i {
+  color: var(--accent-color);
+  font-size: 1rem;
+}
+
+.summary-stats strong {
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.summary-stats span {
+  color: rgba(233, 245, 238, 0.6);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kanban-column {
+  --column-color: var(--accent-color);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 3px solid var(--column-color);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+}
+
+.kanban-column--planned {
+  --column-color: var(--planned-color);
+}
+
+.kanban-column--learning {
+  --column-color: var(--learning-color);
+}
+
+.kanban-column--done {
+  --column-color: var(--done-color);
+}
+
+.kanban-column-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kanban-column-head h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kanban-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--column-color);
+  box-shadow: 0 0 10px var(--column-color);
+}
+
+.kanban-count {
+  margin-left: auto;
+  min-width: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--column-color) 35%, transparent);
+  background: color-mix(in srgb, var(--column-color) 12%, transparent);
+  color: var(--column-color);
+  font-family: var(--heading-font);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-card {
+  position: relative;
+  padding: 14px 14px 14px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(170deg, rgba(26, 26, 26, 0.96), rgba(14, 14, 14, 0.96));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 14px 0 0 14px;
+  background: var(--column-color);
+  opacity: 0.75;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--column-color) 50%, transparent);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--column-color) 16%, transparent);
+  color: var(--column-color);
+  font-size: 1.05rem;
+}
+
+.skill-xp {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--column-color) 35%, transparent);
+  background: color-mix(in srgb, var(--column-color) 10%, transparent);
+  color: var(--column-color);
+  font-family: var(--heading-font);
+  font-size: 0.68rem;
+}
+
+.skill-card h4 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.skill-desc {
+  margin: 0 0 12px;
+  color: rgba(233, 245, 238, 0.6);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.skill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--heading-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-planned {
+  color: var(--planned-color);
+  border-color: rgba(255, 209, 102, 0.3);
+  background: rgba(255, 209, 102, 0.1);
+}
+
+.status-learning {
+  color: var(--learning-color);
+  border-color: rgba(111, 227, 255, 0.3);
+  background: rgba(111, 227, 255, 0.1);
+}
+
+.status-done {
+  color: var(--done-color);
+  border-color: rgba(24, 210, 110, 0.3);
+  background: rgba(24, 210, 110, 0.1);
+}
+
+@media (max-width: 1199.98px) {
+  .competency-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .competency-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-profile,
+  .xp-progress,
+  .summary-stats {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .competency-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .competency-heading h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/*--------------------------------------------------------------
+# LD10 optional 1 - Animated gradient background (services.html)
+--------------------------------------------------------------*/
+.services.section {
+  background: linear-gradient(115deg, #000000 0%, #04160e 22%, #0b3d26 48%, #052117 72%, #000000 100%);
+  background-size: 300% 300%;
+  animation: ld10-services-gradient 22s ease-in-out infinite;
+}
+
+@keyframes ld10-services-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/*--------------------------------------------------------------
+# LD10 optional 2 - Animated CSS shapes (about.html)
+--------------------------------------------------------------*/
+.about.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.about.section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about.section::before,
+.about.section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about.section::before {
+  top: 40px;
+  right: 2%;
+  width: 190px;
+  height: 190px;
+  border: 2px dashed rgba(24, 210, 110, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(24, 210, 110, 0.12), transparent 65%);
+  animation: ld10-about-spin 30s linear infinite;
+}
+
+.about.section::after {
+  left: 3%;
+  bottom: 10%;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 100px solid rgba(111, 227, 255, 0.13);
+  filter: drop-shadow(0 0 20px rgba(111, 227, 255, 0.15));
+  animation: ld10-about-float 11s ease-in-out infinite;
+}
+
+@keyframes ld10-about-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ld10-about-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(18px, -22px, 0) rotate(8deg);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .about.section::before {
+    top: 10px;
+    right: -30px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .about.section::after {
+    left: -10px;
+    bottom: 5%;
+    border-left-width: 40px;
+    border-right-width: 40px;
+    border-bottom-width: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services.section,
+  .about.section::before,
+  .about.section::after {
+    animation: none;
+  }
+}
