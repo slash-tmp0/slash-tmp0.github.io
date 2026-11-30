@@ -1,0 +1,414 @@
+/**
+ * LD9 - Custom styles
+ * Loaded after main.css so the rules below override the template styles.
+ * main.css is left untouched; all LD9 changes go into this file.
+ */
+
+/*--------------------------------------------------------------
+# 2. Typography (font families, headings h1-h6, paragraphs)
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --heading-font: "JetBrains Mono", "Courier New", monospace;
+  --nav-font: "JetBrains Mono", "Courier New", monospace;
+}
+
+body {
+  font-family: var(--default-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--accent-color);
+}
+
+/* Keep the hero name white against the dark background image */
+.hero h2 {
+  color: #ffffff;
+}
+
+h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #e6fff1;
+}
+
+h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9be7bf;
+}
+
+p {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+  color: #d9d9d9;
+  margin-bottom: 1.25rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/*--------------------------------------------------------------
+# 3. Links and their :hover / :active states
+--------------------------------------------------------------*/
+a {
+  color: #6fe3ff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease, background-color 0.25s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent-color);
+  text-decoration-color: var(--accent-color);
+  text-decoration-thickness: 2px;
+}
+
+a:active {
+  color: #ffd166;
+  text-decoration-color: #ffd166;
+}
+
+/* Navigation, logo and social icon links keep a clean look without underlines */
+.navmenu a,
+.navmenu a:hover,
+.navmenu a:active,
+.logo,
+.logo:hover,
+.logo:active,
+.social-links a,
+.social-links a:hover,
+.social-links a:active,
+.scroll-top,
+.scroll-top:hover,
+.scroll-top:active {
+  text-decoration: none;
+}
+
+/*--------------------------------------------------------------
+# 4. Spacing, border-radius and box-shadow
+#    (Apie / Patirtis / Darbai sections)
+--------------------------------------------------------------*/
+.about.section,
+.resume.section,
+.portfolio.section {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+/* Apie */
+.about .content {
+  padding: 2rem 2.5rem;
+  background-color: var(--surface-color);
+  border-radius: 18px;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+}
+
+.about .content h2 {
+  margin-bottom: 1.25rem;
+}
+
+.about .content ul {
+  padding-left: 0;
+}
+
+.about .content ul li {
+  margin-bottom: 0.85rem;
+}
+
+.about .content ul li:last-child {
+  margin-bottom: 0;
+}
+
+.about img {
+  border-radius: 18px;
+  box-shadow: 0 18px 38px rgba(24, 210, 110, 0.18);
+}
+
+/* Patirtis */
+.resume .resume-title {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+}
+
+.resume .resume-item {
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem;
+  margin-bottom: 1rem;
+  border-radius: 0 14px 14px 0;
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.resume .resume-item.pb-0 {
+  padding-bottom: 1.25rem !important;
+}
+
+.resume .resume-item ul {
+  margin-bottom: 0;
+}
+
+/* Darbai */
+.portfolio .portfolio-filters {
+  margin-bottom: 2.5rem;
+}
+
+.portfolio .portfolio-content {
+  border-radius: 16px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+  .about.section,
+  .resume.section,
+  .portfolio.section {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .about .content {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/*--------------------------------------------------------------
+# 5. Component 1 - Skills progress bars
+--------------------------------------------------------------*/
+.skills .progress {
+  height: 78px;
+  margin-bottom: 0.5rem;
+}
+
+.skills .progress .skill {
+  font-family: var(--heading-font);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #cfd8d3;
+  margin-bottom: 0.65rem;
+}
+
+.skills .progress .skill .val {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.skills .progress-bar-wrap {
+  height: 16px;
+  border-radius: 999px;
+  background: #11201a;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.skills .progress-bar {
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f8f4c, #18d26e 55%, #7df0b0);
+  box-shadow: 0 0 12px rgba(24, 210, 110, 0.55);
+}
+
+/*--------------------------------------------------------------
+# 5. Component 2 - Scroll-top button
+--------------------------------------------------------------*/
+.scroll-top {
+  right: 20px;
+  bottom: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f8f4c, #18d26e);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px rgba(24, 210, 110, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, bottom 0.4s, opacity 0.4s;
+}
+
+.scroll-top i {
+  color: #04120b;
+  font-size: 26px;
+}
+
+.scroll-top:hover {
+  transform: translateY(-4px) rotate(-6deg);
+  background: linear-gradient(135deg, #18d26e, #7df0b0);
+  box-shadow: 0 16px 32px rgba(24, 210, 110, 0.55);
+}
+
+.scroll-top.active {
+  right: 20px;
+  bottom: 20px;
+}
+
+/*--------------------------------------------------------------
+# Optional - LD8 lists (services.html)
+--------------------------------------------------------------*/
+.services ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services ul > li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.9rem;
+  border-bottom: 1px dashed rgba(24, 210, 110, 0.22);
+}
+
+.services ul > li::before {
+  content: "\25B8"; /* right-pointing triangle */
+  position: absolute;
+  left: 0.35rem;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.services ul > li:last-child {
+  border-bottom: none;
+}
+
+/* Nested list looks different from the parent list */
+.services ul ul {
+  margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent-color);
+}
+
+.services ul ul > li {
+  padding: 0.35rem 0 0.35rem 1.5rem;
+  border-bottom: none;
+  color: #bfe9d2;
+  font-size: 0.95rem;
+}
+
+.services ul ul > li::before {
+  content: "\2022"; /* bullet */
+  left: 0.4rem;
+  color: #6fe3ff;
+}
+
+/* Ordered list numbered with a CSS counter */
+.services ol {
+  list-style: none;
+  counter-reset: service-step;
+  padding-left: 0;
+}
+
+.services ol > li {
+  position: relative;
+  counter-increment: service-step;
+  padding: 0.65rem 0 0.65rem 3rem;
+  margin-bottom: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+
+.services ol > li::before {
+  content: counter(service-step, decimal-leading-zero);
+  position: absolute;
+  left: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #04120b;
+  font-family: var(--heading-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# Optional - LD8 price table (services.html)
+--------------------------------------------------------------*/
+.services .table-responsive {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(24, 210, 110, 0.3);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+.services .table {
+  margin-bottom: 0;
+  --bs-table-bg: transparent;
+  --bs-table-color: #e9f5ee;
+  --bs-table-border-color: rgba(255, 255, 255, 0.12);
+  vertical-align: middle;
+}
+
+.services .table thead th {
+  padding: 16px 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f8f4c, #18d26e);
+  color: #04120b;
+  font-family: var(--heading-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+}
+
+.services .table tbody th,
+.services .table tbody td {
+  padding: 16px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.services .table tbody tr:nth-child(odd) > * {
+  background-color: rgba(24, 210, 110, 0.07);
+}
+
+.services .table tbody tr:nth-child(even) > * {
+  background-color: rgba(24, 210, 110, 0.15);
+}
+
+.services .table tbody tr:hover > * {
+  background-color: rgba(24, 210, 110, 0.24);
+  color: #ffffff;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
