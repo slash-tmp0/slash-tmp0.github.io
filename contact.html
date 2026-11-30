@@ -141,35 +141,102 @@
 
         </div>
 
-        <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="600">
+        <form class="php-email-form ld11-form" id="ld11Form" novalidate data-aos="fade-up" data-aos-delay="600">
           <div class="row gy-4">
 
             <div class="col-md-6">
-              <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
+              <div class="ld11-field">
+                <label class="ld11-label" for="firstName">Vardas <span class="ld11-required">*</span></label>
+                <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Vardenis" autocomplete="given-name" aria-describedby="firstNameError" required>
+                <div class="ld11-error" id="firstNameError" role="alert"></div>
+              </div>
             </div>
 
             <div class="col-md-6">
-              <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
+              <div class="ld11-field">
+                <label class="ld11-label" for="lastName">Pavardė <span class="ld11-required">*</span></label>
+                <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Pavardenis" autocomplete="family-name" aria-describedby="lastNameError" required>
+                <div class="ld11-error" id="lastNameError" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="ld11-field">
+                <label class="ld11-label" for="email">El. paštas <span class="ld11-required">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="pavardenis@mail.to" autocomplete="email" aria-describedby="emailError" required>
+                <div class="ld11-error" id="emailError" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="ld11-field">
+                <label class="ld11-label" for="phone">Telefono numeris <span class="ld11-required">*</span></label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+370 6xx xxxxx" inputmode="numeric" autocomplete="tel" maxlength="16" aria-describedby="phoneError" required>
+                <div class="ld11-error" id="phoneError" role="alert"></div>
+              </div>
             </div>
 
             <div class="col-md-12">
-              <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
+              <div class="ld11-field">
+                <label class="ld11-label" for="address">Adresas <span class="ld11-required">*</span></label>
+                <input type="text" class="form-control" id="address" name="address" placeholder="Vilnius, Lietuva" autocomplete="street-address" aria-describedby="addressError" required>
+                <div class="ld11-error" id="addressError" role="alert"></div>
+              </div>
             </div>
 
             <div class="col-md-12">
-              <textarea class="form-control" name="message" rows="6" placeholder="Žinutė" required=""></textarea>
+              <div class="ld11-ratings" role="group" aria-labelledby="ratingsLegend">
+                <p class="ld11-legend" id="ratingsLegend">Vertinimo klausimai <span class="ld11-scale">(1–10)</span></p>
+
+                <div class="ld11-rating">
+                  <label class="ld11-rating-label" for="rating1">Kaip vertinate savo komunikacijos įgūdžius?</label>
+                  <div class="ld11-rating-control">
+                    <input type="range" class="form-range" id="rating1" name="rating1" min="1" max="10" step="1" value="5">
+                    <output class="ld11-rating-value" id="rating1Value" for="rating1">5</output>
+                  </div>
+                </div>
+
+                <div class="ld11-rating">
+                  <label class="ld11-rating-label" for="rating2">Kaip vertinate savo komandinio darbo įgūdžius?</label>
+                  <div class="ld11-rating-control">
+                    <input type="range" class="form-range" id="rating2" name="rating2" min="1" max="10" step="1" value="5">
+                    <output class="ld11-rating-value" id="rating2Value" for="rating2">5</output>
+                  </div>
+                </div>
+
+                <div class="ld11-rating">
+                  <label class="ld11-rating-label" for="rating3">Kaip vertinate savo problemų sprendimo įgūdžius?</label>
+                  <div class="ld11-rating-control">
+                    <input type="range" class="form-range" id="rating3" name="rating3" min="1" max="10" step="1" value="5">
+                    <output class="ld11-rating-value" id="rating3Value" for="rating3">5</output>
+                  </div>
+                </div>
+              </div>
+              <div class="ld11-error" id="ratingsError" role="alert"></div>
             </div>
 
-            <div class="col-md-12 text-center">
-              <div class="loading">Siunčiama</div>
-              <div class="error-message"></div>
-              <div class="sent-message">Žinutė išsiųsta. Ačiū!</div>
-
-              <button type="submit">Siųsti</button>
+            <div class="col-md-12">
+              <div class="ld11-actions">
+                <button type="submit" id="ld11Submit" class="ld11-btn ld11-btn-primary" disabled>Siųsti</button>
+                <button type="button" id="ld11Reset" class="ld11-btn ld11-btn-secondary">Išvalyti</button>
+              </div>
             </div>
 
           </div>
         </form><!-- End Contact Form -->
+
+        <div class="ld11-result" id="ld11Result" aria-live="polite" hidden>
+          <h3>Formos duomenys</h3>
+          <p class="ld11-result-line"><span>Vardas:</span> <strong id="resultFirstName"></strong></p>
+          <p class="ld11-result-line"><span>Pavardė:</span> <strong id="resultLastName"></strong></p>
+          <p class="ld11-result-line"><span>El. paštas:</span> <strong id="resultEmail"></strong></p>
+          <p class="ld11-result-line"><span>Tel. Numeris:</span> <strong id="resultPhone"></strong></p>
+          <p class="ld11-result-line"><span>Adresas:</span> <strong id="resultAddress"></strong></p>
+          <p class="ld11-result-line"><span>Vertinimas 1:</span> <strong id="resultRating1"></strong></p>
+          <p class="ld11-result-line"><span>Vertinimas 2:</span> <strong id="resultRating2"></strong></p>
+          <p class="ld11-result-line"><span>Vertinimas 3:</span> <strong id="resultRating3"></strong></p>
+          <p class="ld11-average" id="resultAverage"></p>
+        </div><!-- End LD11 Form Result -->
 
       </div>
 
@@ -210,7 +277,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -222,6 +288,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- LD11 Custom JS File -->
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

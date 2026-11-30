@@ -1,7 +1,7 @@
 /**
- * LD9 - Custom styles
+ * LD9-LD11 - Custom styles
  * Loaded after main.css so the rules below override the template styles.
- * main.css is left untouched; all LD9 changes go into this file.
+ * main.css is left untouched; all custom changes go into this file.
  */
 
 /*--------------------------------------------------------------
@@ -960,5 +960,297 @@ a:active {
   .about.section::before,
   .about.section::after {
     animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# LD11 - JavaScript contact form
+--------------------------------------------------------------*/
+.ld11-field {
+  height: 100%;
+}
+
+.ld11-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  color: #9be7bf;
+  font-family: var(--heading-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ld11-required {
+  color: #ff7a90;
+}
+
+.contact form.ld11-form input.form-control {
+  color: #fafafa;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.contact form.ld11-form input.form-control::placeholder {
+  color: rgba(250, 250, 250, 0.3);
+}
+
+.contact form.ld11-form input.form-control:focus {
+  background-color: rgba(24, 210, 110, 0.04);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(24, 210, 110, 0.16);
+}
+
+.contact form.ld11-form input.form-control.is-invalid {
+  border-color: #ff5c7a;
+  box-shadow: 0 0 0 3px rgba(255, 92, 122, 0.14);
+}
+
+.contact form.ld11-form input.form-control.is-valid {
+  border-color: rgba(24, 210, 110, 0.65);
+}
+
+.ld11-error {
+  min-height: 1.1rem;
+  margin-top: 4px;
+  color: #ff8fa3;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.ld11-ratings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ld11-legend {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #9be7bf;
+  font-family: var(--heading-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ld11-scale {
+  color: rgba(233, 245, 238, 0.45);
+  font-weight: 400;
+}
+
+.ld11-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.ld11-rating-label {
+  margin: 0;
+  color: rgba(233, 245, 238, 0.72);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ld11-rating-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ld11-form .form-range {
+  --range-progress: 50%;
+  flex: 1;
+  height: 1.5rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ld11-form .form-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent-color) 0%, var(--accent-color) var(--range-progress), rgba(255, 255, 255, 0.16) var(--range-progress), rgba(255, 255, 255, 0.16) 100%);
+}
+
+.ld11-form .form-range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(24, 210, 110, 0.16);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ld11-form .form-range:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(24, 210, 110, 0.32);
+}
+
+.ld11-form .form-range::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ld11-form .form-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-color);
+}
+
+.ld11-form .form-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(24, 210, 110, 0.16);
+}
+
+.ld11-form .form-range:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(24, 210, 110, 0.32);
+}
+
+.ld11-rating-value {
+  min-width: 2.1rem;
+  padding: 2px 6px;
+  border: 1px solid rgba(24, 210, 110, 0.35);
+  border-radius: 999px;
+  background: rgba(24, 210, 110, 0.08);
+  color: var(--accent-color);
+  font-family: var(--heading-font);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.ld11-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ld11-btn {
+  padding: 10px 30px;
+  border-radius: 50px;
+  font-family: var(--default-font);
+  font-weight: 600;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+}
+
+.contact .ld11-form button[type="submit"].ld11-btn-primary {
+  border: 0;
+  background: var(--accent-color);
+  color: #000000;
+}
+
+.contact .ld11-form button[type="submit"].ld11-btn-primary:hover:not(:disabled) {
+  background: #45e68f;
+}
+
+.ld11-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ld11-btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #e6fff1;
+}
+
+.ld11-btn-secondary:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.ld11-result {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid rgba(24, 210, 110, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(24, 210, 110, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.ld11-result h3 {
+  margin: 0 0 14px;
+  color: #9be7bf;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ld11-result-line {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+}
+
+.ld11-result-line span {
+  color: rgba(233, 245, 238, 0.55);
+}
+
+.ld11-result-line strong {
+  color: #ffffff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ld11-average {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--accent-color);
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 991.98px) {
+  .ld11-ratings {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ld11-actions {
+    flex-direction: column;
+  }
+
+  .ld11-btn {
+    width: 100%;
+  }
+
+  .ld11-result {
+    padding: 18px;
+  }
+
+  .ld11-result-line {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+
+  .ld11-result-line span {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 }
